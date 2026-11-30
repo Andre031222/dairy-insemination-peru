@@ -34,7 +34,9 @@ w("Convenciones: el resultado es log(litros por vaca y año), recortado al 1-99 
 w("")
 
 # ---- Revisión: análisis nuevos (R/25_revision.R y cambios en 03_, 13_, 16_) --
-if (file.exists(file.path(TAB, "25_resumen_robustez.csv"))) source("R/17b_revision_md.R", local = TRUE)
+# 17b_ no está en el repositorio público: solo se carga si existe
+if (file.exists(file.path(TAB, "25_resumen_robustez.csv")) && file.exists("R/17b_revision_md.R"))
+  source("R/17b_revision_md.R", local = TRUE)
 
 # ---- Muestra ---------------------------------------------------------------
 fl <- r("flujo_datos.csv")
@@ -48,7 +50,9 @@ w("")
 w("- ", R.version.string, "; grf ", as.character(packageVersion("grf")), ", fixest ", as.character(packageVersion("fixest")),
   ", survey ", as.character(packageVersion("survey")), ", data.table ", as.character(packageVersion("data.table")),
   ", haven ", as.character(packageVersion("haven")), ", nnet ", as.character(packageVersion("nnet")),
-  ", ggplot2 ", as.character(packageVersion("ggplot2")), ", faperu ", as.character(packageVersion("faperu")), ". ",
+  ", ggplot2 ", as.character(packageVersion("ggplot2")),
+  # faperu es una librería interna y opcional (solo la usa 08_ para una comprobación)
+  if (requireNamespace("faperu", quietly = TRUE)) paste0(", faperu ", as.character(packageVersion("faperu"))), ". ",
   "Earth Engine: earthengine-api del entorno `06.-TiticacaTransparency_S2Landsat/.venv`, proyecto black-display-445217-p3.")
 w("- Microdatos ENA del INEI (portal de microdatos, <https://proyectos.inei.gob.pe/microdatos/>), copiados del caché central el 28/11/2026. ",
   "Fecha de modificación de los archivos en el caché (la que traen los ZIP del INEI o la de descarga; el caché no guarda otra fecha): ",
