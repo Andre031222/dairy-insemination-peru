@@ -42,7 +42,8 @@ R/                 numbered R scripts, run in order by R/00_run_all.R
   09-14            differential, maturation, heterogeneity, decomposition, return, robustness
   15-24            figures and tables (R/estilo_figuras.R holds the common style)
   25-26            revision analyses: district fixed effects, heaping of years of use,
-                   sensitivity to unobserved confounding (E-value, Oster's delta)
+                   sensitivity to unobserved confounding (E-value, Oster's delta;
+                   26b re-checks Oster's delta with robomit and is run separately)
 src/gee/           Python scripts for Google Earth Engine (altitude, NDVI, frost)
 src/figuras_py/    Python (matplotlib) scripts for Figures 3-6; run src/figuras_py/todo.py
 src/tikz/          TikZ source of the workflow diagram (Fig. 2)

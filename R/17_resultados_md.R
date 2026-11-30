@@ -34,7 +34,9 @@ w("Convenciones: el resultado es log(litros por vaca y año), recortado al 1-99 
 w("")
 
 # ---- Revisión: análisis nuevos (R/25_revision.R y cambios en 03_, 13_, 16_) --
-if (file.exists(file.path(TAB, "25_resumen_robustez.csv"))) source("R/17b_revision_md.R", local = TRUE)
+# 17b_ no está en el repositorio público: solo se carga si existe
+if (file.exists(file.path(TAB, "25_resumen_robustez.csv")) && file.exists("R/17b_revision_md.R"))
+  source("R/17b_revision_md.R", local = TRUE)
 
 # ---- Muestra ---------------------------------------------------------------
 fl <- r("flujo_datos.csv")

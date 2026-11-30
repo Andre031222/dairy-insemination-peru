@@ -1,9 +1,9 @@
 # =============================================================================
 # 00_run_all.R  Punto de entrada único: corre todo el análisis en orden
 # -----------------------------------------------------------------------------
-# Qué hace : corre los scripts 01 a 26 salvo 06_ (opcional), 17b_ (lo carga 17_)
-#            y 22_ (necesita manuscript/); 15_, 19_, 23_ y 24_ van después de 18_,
-#            17_ al final de las tablas, en un proceso R limpio cada uno, guarda
+# Qué hace : corre los scripts 01 a 26 salvo 06_ (opcional) y 26b_ (comprobación
+#            con robomit, unos 15 min, se corre aparte); 15_, 19_, 23_ y 24_ van
+#            después de 18_ y 17_ al final de las tablas, en un proceso R limpio cada uno, guarda
 #            la salida de cada uno en results/logs/<script>.log y el
 #            sessionInfo() general en results/logs/00_run_all_sessionInfo.txt.
 #            Las extracciones de Earth Engine (altitud SRTM y NDVI/heladas por
