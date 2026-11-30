@@ -1,0 +1,36 @@
+
+=== ponderado: FALSE ===
+A:
+                      Name      Value
+1                   delta* 1.11295700
+2 Uncontrolled Coefficient 0.49091266
+3   Controlled Coefficient 0.20700333
+4    Uncontrolled R-square 0.03426144
+5      Controlled R-square 0.40266437
+6             Max R-square 0.52346368
+7                 beta hat 0.00000000
+   Name    Value
+1 beta* 0.026295
+B:
+    Name    Value
+1 delta* 2.140087
+   Name    Value
+1 beta* 0.123473
+
+=== ponderado: TRUE ===
+A:
+                      Name      Value
+1                   delta* 2.56056700
+2 Uncontrolled Coefficient 0.39391926
+3   Controlled Coefficient 0.26053410
+4    Uncontrolled R-square 0.02215389
+5      Controlled R-square 0.45856683
+6             Max R-square 0.59613687
+7                 beta hat 0.00000000
+   Name    Value
+1 beta* 0.188631
+B:
+    Name   Value
+1 delta* 2.39575
+   Name    Value
+1 beta* 0.172252
