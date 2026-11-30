@@ -4,8 +4,9 @@ Code, derived estimates and figures for the study **"Years of artificial insemin
 (manuscript submitted to *Tropical Animal Health and Production*).
 
 **Authors:** Richar Andre Vilca-Solorzano ([ORCID 0009-0003-2385-5263](https://orcid.org/0009-0003-2385-5263)),
-Universidad Nacional del Altiplano de Puno, and Fred Torres-Cruz
-([ORCID 0000-0003-0834-6834](https://orcid.org/0000-0003-0834-6834)), Universidad Nacional Agraria La Molina.
+Universidad Nacional del Altiplano de Puno; Fred Torres-Cruz
+([ORCID 0000-0003-0834-6834](https://orcid.org/0000-0003-0834-6834)) and Eduardo Leuman Fuentes-Navarro
+([ORCID 0000-0001-9351-9853](https://orcid.org/0000-0001-9351-9853)), Universidad Nacional Agraria La Molina.
 
 ![Processing and modelling workflow](results/figures/fig_workflow.png)
 

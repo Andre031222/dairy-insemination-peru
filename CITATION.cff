@@ -16,6 +16,10 @@ authors:
     given-names: Fred
     affiliation: Universidad Nacional Agraria La Molina
     orcid: "https://orcid.org/0000-0003-0834-6834"
+  - family-names: Fuentes-Navarro
+    given-names: Eduardo Leuman
+    affiliation: Universidad Nacional Agraria La Molina
+    orcid: "https://orcid.org/0000-0001-9351-9853"
 repository-code: "https://github.com/Andre031222/dairy-insemination-peru"
 license: MIT
 keywords:
