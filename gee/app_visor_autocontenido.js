@@ -59,9 +59,8 @@ var INDICADORES = {
   },
   'Inseminación artificial': {
     cod: 'i', unidad: '% de productores de leche', tipo: 'proporcion',
-    texto: 'Productores que aplican la técnica de mejoramiento genético de inseminación ' +
-           'artificial. Es la técnica que promueven los programas públicos. Ojo al leerla junto ' +
-           'al rendimiento: el diferencial no aparece hasta el tercer año de adoptada.'
+    texto: 'Productores que aplican inseminación artificial, la técnica de mejoramiento ' +
+           'genético que promueven los programas públicos.'
   },
   'Reproductores mejorados': {
     cod: 'p', unidad: '% de productores de leche', tipo: 'proporcion',

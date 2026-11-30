@@ -36,9 +36,8 @@ var INDICADORES = {
   },
   'Inseminación artificial': {
     cod: 'i', unidad: '% de productores de leche', tipo: 'proporcion',
-    texto: 'Productores que aplican inseminación artificial, la técnica que promueven los ' +
-           'programas públicos. El diferencial de rendimiento no aparece hasta el tercer año ' +
-           'de adoptada.'
+    texto: 'Productores que aplican inseminación artificial, la técnica de mejoramiento ' +
+           'genético que promueven los programas públicos.'
   },
   'Reproductores mejorados': {
     cod: 'p', unidad: '% de productores de leche', tipo: 'proporcion',
@@ -135,14 +134,17 @@ ui.root.insert(0, panel);
 
 panel.add(ui.Panel({
   widgets: [
-    ui.Label('LECHE Y GENÉTICA EN EL PERÚ', {fontSize: '20px', fontWeight: 'bold',
+    ui.Label('Leche y genética en el Perú', {fontSize: '20px', fontWeight: 'bold',
       color: COLOR.primario, margin: '0px 0px 2px 0px'}),
-    ui.Label('Visor territorial de la Encuesta Nacional Agropecuaria 2021-2025',
+    ui.Label('Indicadores lecheros por departamento y provincia, Encuesta Nacional Agropecuaria 2021-2025',
       {fontSize: '12px', color: COLOR.suave, margin: '0px'}),
-    ui.Label('Autor: VILCA SOLORZANO, Richar Andre · Código 221181', {fontSize: '12px',
-      fontWeight: 'bold', color: COLOR.oscuro, margin: '6px 0px 0px 0px'}),
-    ui.Label('Docente: Ing. Fred Torres Cruz', {fontSize: '12px', color: COLOR.oscuro,
-      margin: '2px 0px 0px 0px'})
+    ui.Label('Richar Andre Vilca-Solorzano · Fred Torres-Cruz · Eduardo Leuman Fuentes-Navarro',
+      {fontSize: '12px', fontWeight: 'bold', color: COLOR.oscuro, margin: '6px 0px 0px 0px'}),
+    ui.Label('Universidad Nacional del Altiplano de Puno · Universidad Nacional Agraria La Molina',
+      {fontSize: '11px', color: COLOR.suave, margin: '2px 0px 0px 0px'}),
+    ui.Label('Código y datos: github.com/Andre031222/dairy-insemination-peru', {fontSize: '11px',
+      color: COLOR.primario, margin: '2px 0px 0px 0px'})
+      .setUrl('https://github.com/Andre031222/dairy-insemination-peru')
   ],
   style: {backgroundColor: 'white', padding: '14px 12px 10px 12px'}
 }));
