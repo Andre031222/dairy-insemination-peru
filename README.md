@@ -3,17 +3,20 @@
 Code, derived estimates and figures for the study **"Years of artificial insemination use and milk yield on Peruvian dairy farms"**
 (manuscript submitted to *Tropical Animal Health and Production*).
 
-**Authors:** Richar Andre Vilca-Solorzano ([ORCID 0009-0003-2385-5263](https://orcid.org/0009-0003-2385-5263)),
-Universidad Nacional del Altiplano de Puno; Fred Torres-Cruz
-([ORCID 0000-0003-0834-6834](https://orcid.org/0000-0003-0834-6834)) and Eduardo Leuman Fuentes-Navarro
-([ORCID 0000-0001-9351-9853](https://orcid.org/0000-0001-9351-9853)), Universidad Nacional Agraria La Molina.
+**Authors**
+
+| Author | Affiliation | ORCID |
+|---|---|---|
+| Richar Andre Vilca-Solorzano (corresponding) | Faculty of Statistical and Computer Engineering, Universidad Nacional del Altiplano de Puno, Peru | [0009-0003-2385-5263](https://orcid.org/0009-0003-2385-5263) |
+| Fred Torres-Cruz | Doctoral Program in Sustainable Agriculture, Universidad Nacional Agraria La Molina, Peru; Department of Biosystems, KU Leuven, Belgium | [0000-0003-0834-6834](https://orcid.org/0000-0003-0834-6834) |
+| Eduardo Leuman Fuentes-Navarro | Faculty of Animal Science, Universidad Nacional Agraria La Molina, Peru | [0000-0001-9351-9853](https://orcid.org/0000-0001-9351-9853) |
 
 ![Processing and modelling workflow](results/figures/fig_workflow.png)
 
 ## What the study does
 
-Peru promotes artificial insemination on smallholder dairy farms, but its association with milk yield
-had not been measured with national data. Since 2022 the National Agricultural Survey (ENA) of the National
+Peru promotes artificial insemination on smallholder dairy farms, but national evidence on its association
+with milk yield is scarce. Since 2022 the National Agricultural Survey (ENA) of the National
 Institute of Statistics and Informatics (INEI) records how many years each farm has used each practice.
 This repository:
 
@@ -27,12 +30,33 @@ This repository:
 4. **Publishes a decision-support viewer** with 13 design-based dairy indicators by department and
    province: <https://black-display-445217-p3.projects.earthengine.app/view/leche-genetica-peru>.
 
-Main result: within districts, adopters produced about 20–30% more milk per cow than comparable
-non-adopters. Department-level controls inflate the differential to about 30–44% (territorial
-confounding), and the differential does not grow with years of use once district controls are used;
-recalled years of use are heaped on multiples of five.
+**Main result.** In the survey data, farms using insemination produced about 20–30% more milk per cow
+than comparable farms in the same district (fixed-effects regressions and doubly robust estimators).
+Estimates that control only for department are larger (about 30–44%), which points to territorial
+confounding. Explaining the within-district differential away would require an unmeasured confounder
+with a risk-ratio association of at least 1.77 with both insemination and yield, and Oster's delta is
+above one in all specifications. The estimates do not show a differential that grows with years of use,
+and recalled years of use are heaped on multiples of five.
 
 ![Study area](results/figures/fig_mapa_peru.png)
+
+## Figures of the article
+
+| Figure | Content | Produced by |
+|---|---|---|
+| Fig. 1 | Study area: milk yield and insemination use by province | `R/20_mapa_peru.R` |
+| Fig. 2 | Processing and modelling workflow | `R/21_diagrama_flujo.R` (TikZ in `src/tikz/`) |
+| Fig. 3 | Milk yield and adoption by survey round | `src/figuras_py/fig_series.py` |
+| Fig. 4 | Yield differential by years of insemination use | `src/figuras_py/fig_maduracion.py` |
+| Fig. 5 | Differential by farm group (causal forest) | `src/figuras_py/fig_heterogeneidad.py` |
+| Fig. 6 | Decision-support viewer in Google Earth Engine | `src/capturar_visor.mjs` and `src/figuras_py/fig_visor.py` |
+
+All figures are written to `results/figures/` as vector PDF and EPS and as 600-dpi TIFF and PNG.
+
+![Decision-support viewer](results/figures/fig_visor.png)
+
+The variables, their definitions and the ENA questionnaire items they come from (chapters 100, 400A,
+400B, 500AB, 700, 800 and 900) are listed in `docs/diccionario_variables.md`.
 
 ## Repository structure
 
@@ -46,7 +70,7 @@ R/                 numbered R scripts, run in order by R/00_run_all.R
                    sensitivity to unobserved confounding (E-value, Oster's delta;
                    26b re-checks Oster's delta with robomit and is run separately)
 src/gee/           Python scripts for Google Earth Engine (altitude, NDVI, frost)
-src/figuras_py/    Python (matplotlib) scripts for Figures 3-6; run src/figuras_py/todo.py
+src/figuras_py/    Python (matplotlib) scripts for Figures 3-6 and the supplementary figures
 src/tikz/          TikZ source of the workflow diagram (Fig. 2)
 gee/               Earth Engine viewer (app_visor.js) and field dictionary
 webapp/            stand-alone Leaflet version of the viewer
@@ -66,7 +90,8 @@ docs/              variable dictionary
 2. **Software.** R 4.6 with `data.table`, `haven`, `survey`, `fixest`, `grf`, `nnet`, `sf`, `dplyr`,
    `ggplot2`, `patchwork`, `ggrepel`, `ggspatial`, `rnaturalearth`, `ragg` and `scales`
    (`RhpcBLASctl` is optional). Python 3 with `matplotlib`, `numpy`, `pandas` and `Pillow` for
-   Figures 3-6, and `earthengine-api` for the Earth Engine covariates (an Earth Engine project is
+   Figures 3-6 (`src/figuras_py/todo.py` and `fig_visor.py`), Node.js 22 and Google Chrome for the
+   viewer screenshots (`src/capturar_visor.mjs`), and `earthengine-api` for the Earth Engine covariates (an Earth Engine project is
    needed; set `PYTHON_EE` to the Python interpreter that has it).
 3. **Run** `Rscript R/00_run_all.R` from the repository root. Each script states in its header what
    it reads, what it writes and how long it takes. Seeds are fixed and `sessionInfo()` is saved.
